@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -14,10 +14,10 @@ import { Service, CategoryItem } from "@/types";
 
 const CATEGORY_IMAGES: Record<string, string> = {
   "Wedding Venues": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
-  "Photography & Videography": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1200&q=80",
-  "Decoration & Florist": "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1200&q=80",
+  "Photography & Videography": "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1200&q=80",
+  "Decoration & Florist": "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80",
   "Catering Services": "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1200&q=80",
-  "Makeup & Styling": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=80",
+  "Makeup & Styling": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80",
   "Wedding Fashion": "https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=1200&q=80",
 };
 
@@ -37,6 +37,7 @@ function ServiceCard({ service }: { service: Service }) {
         <img
           src={service.images?.[0] || "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80"}
           alt={service.serviceName}
+          loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
         />
         <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-medium text-[#161616] shadow-sm">
@@ -113,7 +114,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-white text-[#161616]">
       <div className="bg-[#fbeaf1] px-4 py-2.5 text-center text-[13px] text-[#5a1f3a]">
-        <span className="font-medium">Now booking 2026–2027 weddings across New York.</span>{" "}
+        <span className="font-medium">Now booking 2026â€“2027 weddings across New York.</span>{" "}
         <Link href="/services" className="underline underline-offset-2">Explore vendors</Link>
       </div>
       <Navbar />
@@ -123,7 +124,7 @@ export default function HomePage() {
         <section className="border-b border-[#e8e4df]">
           <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-end gap-8 px-5 py-10 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:py-14">
             <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="max-w-xl pb-2 lg:pb-10">
-              <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#6b6b6b]">New York’s wedding marketplace</p>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#6b6b6b]">New Yorkâ€™s wedding marketplace</p>
               <h1 className="mt-5 font-serif text-[3.2rem] leading-[0.95] tracking-[-0.04em] text-[#161616] sm:text-[4.2rem] lg:text-[5rem]">
                 Plan the day
                 <span className="block">you&apos;ll never</span>
@@ -151,7 +152,7 @@ export default function HomePage() {
               <div className="overflow-hidden rounded-[10px] bg-[#f3f1ee]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1600&q=80"
+                  src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=1600&q=80"
                   alt="A couple walking together after their New York wedding ceremony"
                   className="h-[420px] w-full object-cover sm:h-[520px] lg:h-[680px]"
                 />
@@ -183,7 +184,7 @@ export default function HomePage() {
           <div className="mt-10 grid gap-5 lg:grid-cols-12">
             <Link href="/services" className="group relative overflow-hidden rounded-[10px] bg-[#f3f1ee] lg:col-span-4 lg:row-span-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1200&q=80" alt="Wedding venue setup in New York" className="h-full min-h-[320px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+              <img src="https://images.unsplash.com/photo-1460978812857-470ed1c77af0?auto=format&fit=crop&w=1200&q=80" alt="Wedding venue setup in New York" className="h-full min-h-[320px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent" />
               <div className="absolute bottom-0 p-6 text-white">
                 <p className="text-sm font-medium text-white/85">Vendor marketplace</p>
@@ -392,9 +393,9 @@ export default function HomePage() {
             {TESTIMONIALS.map((t) => (
               <figure key={t.name} className="rounded-[10px] border border-[#e8e4df] bg-[#fbfaf8] p-6">
                 <div className="flex gap-1 text-[#161616]">{[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-[#161616]" />)}</div>
-                <blockquote className="mt-5 text-[16px] leading-7 text-[#3f3f3f]">“{t.quote}”</blockquote>
+                <blockquote className="mt-5 text-[16px] leading-7 text-[#3f3f3f]">â€œ{t.quote}â€</blockquote>
                 <figcaption className="mt-6 text-sm text-[#6b6b6b]">
-                  <span className="font-semibold text-[#161616]">{t.name}</span> · {t.location}
+                  <span className="font-semibold text-[#161616]">{t.name}</span> Â· {t.location}
                 </figcaption>
               </figure>
             ))}
@@ -420,3 +421,5 @@ export default function HomePage() {
     </div>
   );
 }
+
+

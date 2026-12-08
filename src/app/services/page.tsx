@@ -272,7 +272,7 @@ function BrowseServicesContent() {
                         "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
                       }
                       alt={service.serviceName}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                      loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                     <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-medium text-[#161616] shadow-sm">
                       {service.category}
@@ -350,6 +350,7 @@ export default function BrowseServicesPage() {
     </Suspense>
   );
 }
+
 
 
 
