@@ -17,6 +17,14 @@ export interface User {
   createdAt?: string | Date;
 }
 
+export interface ServiceReview {
+  authorName: string;
+  rating: number;
+  text: string;
+  createdAt: string | Date;
+  location?: string;
+}
+
 export interface Service {
   _id: string;
   vendorId: string;
@@ -28,6 +36,9 @@ export interface Service {
   images: string[];
   status: ServiceStatus;
   isActive: boolean;
+  rating?: number;
+  reviewCount?: number;
+  reviews?: ServiceReview[];
   createdAt: string | Date;
   updatedAt?: string | Date;
   vendor?: {
@@ -36,6 +47,7 @@ export interface Service {
     businessName?: string;
     email: string;
     image?: string | null;
+    subscriptionPlan?: SubscriptionPlan;
   };
 }
 

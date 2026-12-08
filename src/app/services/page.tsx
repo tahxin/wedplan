@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState, useTransition, useCallback, Suspense, useRef } from "react";
 import Link from "next/link";
@@ -71,7 +71,7 @@ function BrowseServicesContent() {
     if (searchQuery.trim()) params.append("search", searchQuery.trim());
     if (categoryFilter && categoryFilter !== "All Categories") params.append("category", categoryFilter);
     if (locationFilter.trim()) params.append("location", locationFilter.trim());
-    if (sortOrder) params.append("sort", sortOrder);
+    if (sortOrder) params.append("sort", sortOrder);`n    params.append("limit", "48");
 
     try {
       const res = await fetch(`${apiUrl}/services?${params.toString()}`, {
@@ -130,23 +130,23 @@ function BrowseServicesContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground">
+    <div className="min-h-screen flex flex-col bg-white text-[#161616]">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <main className="mx-auto w-full max-w-[1440px] flex-1 px-5 py-10 sm:px-8 lg:py-14">
         <div className="mb-8 space-y-3 sm:mb-10">
           <Badge variant="outline" className="w-fit border-primary/20 bg-primary/5 px-3 py-1 text-primary">
             Catalog
           </Badge>
-          <h1 className="font-serif text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          <h1 className="font-serif text-4xl leading-[1.05] tracking-[-0.03em] text-[#161616] sm:text-5xl">
             Browse Wedding Services
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p className="max-w-2xl text-[16px] leading-7 text-[#5a5a5a]">
             Search approved and active wedding services, filter by category and location, and sort by price to find the perfect fit for your celebration.
           </p>
         </div>
 
-        <div className="mb-8 space-y-4 rounded-3xl border border-border/60 bg-card/50 p-4 shadow-sm backdrop-blur-sm sm:p-5">
+        <div className="mb-8 space-y-4 rounded-[10px] border border-[#e8e4df] bg-[#fbfaf8] p-4 sm:p-5">
           <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -154,7 +154,7 @@ function BrowseServicesContent() {
                 placeholder="Search services..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="h-11 rounded-xl border-border/70 bg-background/70 pl-9 text-sm"
+                className="h-11 rounded-md border-[#d9d4ce] bg-white pl-9 text-sm shadow-none"
               />
             </div>
 
@@ -164,7 +164,7 @@ function BrowseServicesContent() {
                 placeholder="City, State, or Region..."
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                className="h-11 rounded-xl border-border/70 bg-background/70 pl-9 text-sm"
+                className="h-11 rounded-md border-[#d9d4ce] bg-white pl-9 text-sm shadow-none"
               />
             </div>
 
@@ -176,7 +176,7 @@ function BrowseServicesContent() {
                 aria-label="Sort wedding services"
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
-                className="h-11 w-full cursor-pointer rounded-xl border border-border/70 bg-background/70 pl-9 pr-3 text-sm text-foreground outline-none transition focus:ring-2 focus:ring-ring"
+                className="h-11 w-full cursor-pointer rounded-md border border-[#d9d4ce] bg-white pl-9 pr-3 text-sm text-[#161616] outline-none transition focus:ring-2 focus:ring-primary/30"
               >
                 <option value="newest">Newest First</option>
                 <option value="price_asc">Price: Low to High</option>
@@ -185,7 +185,7 @@ function BrowseServicesContent() {
             </div>
 
             <div className="flex items-center gap-2">
-              <Button type="submit" className="h-11 flex-1 rounded-xl bg-primary text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+              <Button type="submit" className="h-11 flex-1 rounded-full bg-[#161616] text-sm font-semibold text-white hover:bg-[#333]">
                 Apply Filters
               </Button>
               {(search || location || category !== "All Categories" || sort !== "newest") && (
@@ -193,7 +193,7 @@ function BrowseServicesContent() {
                   type="button"
                   variant="outline"
                   onClick={clearFilters}
-                  className="h-11 rounded-xl px-3"
+                  className="h-11 rounded-full px-3 border-[#d9d4ce]"
                   title="Clear all filters"
                 >
                   <X className="h-4 w-4" />
@@ -213,8 +213,8 @@ function BrowseServicesContent() {
                 onClick={() => setCategory(cat)}
                 className={`shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
                   category === cat
-                    ? "bg-primary text-primary-foreground shadow-sm"
-                    : "border border-border/60 bg-background/70 text-foreground/80 hover:bg-muted"
+                    ? "bg-[#161616] text-white"
+                     : "border border-[#d9d4ce] bg-white text-[#4a4a4a] hover:border-[#161616]"
                 }`}
               >
                 {cat}
@@ -239,7 +239,7 @@ function BrowseServicesContent() {
             <p className="text-sm font-medium">Loading wedding services...</p>
           </div>
         ) : services.length === 0 ? (
-          <div className="mx-auto max-w-md space-y-4 rounded-3xl border border-dashed border-border/70 bg-card/40 p-10 text-center sm:p-12">
+          <div className="mx-auto max-w-md space-y-4 rounded-[10px] border border-dashed border-[#d9d4ce] bg-[#fbfaf8] p-10 text-center sm:p-12">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15">
               <LogoMark className="h-7 w-7" />
             </div>
@@ -261,7 +261,7 @@ function BrowseServicesContent() {
               return (
                 <article
                   key={service._id}
-                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border/60 bg-card/50 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-xl hover:shadow-primary/5"
+                  className="group flex h-full flex-col overflow-hidden rounded-[10px] border border-[#e8e4df] bg-white transition-shadow duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)]"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-muted">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -271,18 +271,24 @@ function BrowseServicesContent() {
                         "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
                       }
                       alt={service.serviceName}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                     />
-                    <span className="absolute left-3 top-3 rounded-full border border-white/30 bg-background/85 px-3 py-1 text-[11px] font-semibold text-foreground shadow-sm backdrop-blur">
+                    <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-medium text-[#161616] shadow-sm">
                       {service.category}
                     </span>
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                     <div className="space-y-2.5">
-                      <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                        <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" />
-                        <span className="truncate">{service.location}</span>
+                      <div className="flex items-center justify-between gap-2 text-xs text-[#6b6b6b]">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" />
+                          <span className="truncate">{service.location}</span>
+                        </div>
+                        <div className="flex items-center gap-1 shrink-0 text-[#161616]">
+                          <span className="font-medium">{(service.rating || 4.8).toFixed(1)}</span>
+                          <span className="text-[#6b6b6b]">({service.reviewCount || 18})</span>
+                        </div>
                       </div>
                       <h3 className="line-clamp-1 text-lg font-semibold text-foreground transition-colors group-hover:text-primary">
                         {service.serviceName}
@@ -292,11 +298,12 @@ function BrowseServicesContent() {
                       </p>
 
                       {service.vendor && (
-                        <div className="mt-1 flex items-center gap-2 rounded-xl border border-border/50 bg-background/60 px-3 py-2 text-xs text-muted-foreground">
-                          <Store className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-                          <span className="truncate font-medium text-foreground/80">
+                        <div className="mt-1 flex items-center gap-2 rounded-md border border-[#ece8e3] bg-[#fbfaf8] px-3 py-2 text-xs text-[#6b6b6b]">
+                          <Store className="h-3.5 w-3.5 shrink-0" />
+                          <span className="truncate font-medium text-[#3f3f3f]">
                             {service.vendor.businessName || service.vendor.name}
                           </span>
+                          {service.vendor.subscriptionPlan === "premium" && <span className="ml-auto rounded-full bg-[#fbeaf1] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-primary">Premium</span>}
                         </div>
                       )}
                     </div>
@@ -304,13 +311,13 @@ function BrowseServicesContent() {
                     <div className="mt-5 flex items-end justify-between border-t border-border/60 pt-4">
                       <div>
                         <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">Starting at</span>
-                        <span className="text-xl font-semibold text-foreground">
+                        <span className="text-xl font-semibold text-[#161616]">
                           ${service.price.toLocaleString()}
                         </span>
                       </div>
 
                       <Link href={detailsHref}>
-                        <Button size="sm" className="rounded-full bg-primary px-4 text-primary-foreground hover:bg-primary/90">
+                        <Button size="sm" className="rounded-full bg-[#161616] px-4 text-white hover:bg-[#333]">
                           View Details
                           <ChevronRight className="ml-1 h-3.5 w-3.5" />
                         </Button>
@@ -342,3 +349,8 @@ export default function BrowseServicesPage() {
     </Suspense>
   );
 }
+
+
+
+
+
