@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Bodoni_Moda } from "next/font/google";
+import { Geist, Geist_Mono, Fraunces } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const bodoniModa = Bodoni_Moda({
+const fraunces = Fraunces({
   variable: "--font-display",
   subsets: ["latin"],
   display: "swap",
@@ -21,9 +21,9 @@ const bodoniModa = Bodoni_Moda({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://wedplan-ice.vercel.app"),
-  title: "WedPlan — Wedding Planning Platform",
+  title: "WedPlan — New York Wedding Planning Marketplace",
   description:
-    "Discover exquisite wedding venues, photography, catering, and styling services. Connect with trusted vendors to craft your perfect day.",
+    "Find and book trusted wedding venues, photographers, caterers, florists, stylists, and fashion studios across New York. WedPlan brings planning and vendor booking into one place.",
 };
 
 export default function RootLayout({
@@ -34,9 +34,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${bodoniModa.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-primary/20 selection:text-primary">
+      <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
         <Toaster />
       </body>
