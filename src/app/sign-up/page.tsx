@@ -158,26 +158,26 @@ function SignUpContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground">
+    <div className="min-h-screen flex flex-col bg-white text-[#161616]">
       <Navbar />
 
       <main className="relative flex flex-1 items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_15%_20%,rgba(225,29,72,0.1),transparent_30%),radial-gradient(circle_at_85%_25%,rgba(251,191,36,0.12),transparent_28%)]" />
-        <div className="w-full max-w-xl rounded-[2rem] border border-border/60 bg-card/70 p-8 shadow-xl shadow-primary/5 backdrop-blur-xl sm:p-10">
+        <div className="w-full max-w-xl rounded-[2rem] border border-[#e8e4df] bg-card/70 p-8 shadow-xl shadow-primary/5 backdrop-blur-xl sm:p-10">
           <div className="mb-8 space-y-3 text-center">
-            <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15">
+            <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15">
               <LogoMark className="h-7 w-7" />
             </div>
-            <h1 className="font-serif text-4xl font-semibold tracking-tight text-foreground">
+            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#161616]">
               Create Your Account
             </h1>
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <p className="text-sm leading-relaxed text-[#6b6b6b]">
               Join WedPlan to discover dream wedding services or showcase your business to couples.
             </p>
           </div>
 
           <div className="mb-6">
-            <Label className="mb-2.5 block text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            <Label className="mb-2.5 block text-xs font-semibold uppercase tracking-[0.16em] text-[#6b6b6b]">
               I am joining as a
             </Label>
             <RadioGroup
@@ -187,37 +187,37 @@ function SignUpContent() {
             >
               <label
                 htmlFor="role-customer"
-                className={`relative flex cursor-pointer items-center gap-3 rounded-2xl border p-4 transition-all ${
+                className={`relative flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition-all ${
                   role === "customer"
                     ? "border-primary/40 bg-primary/5 shadow-sm ring-1 ring-primary/10"
-                    : "border-border/70 bg-background/50 hover:border-primary/20 hover:bg-background/70"
+                    : "border-[#d9d4ce] bg-background/50 hover:border-primary/20 hover:bg-background/70"
                 }`}
               >
                 <RadioGroupItem value="customer" id="role-customer" className="sr-only" />
-                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${role === "customer" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>
+                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${role === "customer" ? "bg-primary text-primary-foreground" : "bg-[#f7f5f2] text-[#6b6b6b]"}`}>
                   <Heart className="h-4.5 w-4.5" />
                 </div>
                 <div>
-                  <div className="text-sm font-semibold text-foreground">Customer</div>
-                  <div className="text-xs text-muted-foreground">Plan wedding & book</div>
+                  <div className="text-sm font-semibold text-[#161616]">Customer</div>
+                  <div className="text-xs text-[#6b6b6b]">Plan wedding & book</div>
                 </div>
               </label>
 
               <label
                 htmlFor="role-vendor"
-                className={`relative flex cursor-pointer items-center gap-3 rounded-2xl border p-4 transition-all ${
+                className={`relative flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition-all ${
                   role === "vendor"
                     ? "border-primary/40 bg-primary/5 shadow-sm ring-1 ring-primary/10"
-                    : "border-border/70 bg-background/50 hover:border-primary/20 hover:bg-background/70"
+                    : "border-[#d9d4ce] bg-background/50 hover:border-primary/20 hover:bg-background/70"
                 }`}
               >
                 <RadioGroupItem value="vendor" id="role-vendor" className="sr-only" />
-                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${role === "vendor" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>
+                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${role === "vendor" ? "bg-primary text-primary-foreground" : "bg-[#f7f5f2] text-[#6b6b6b]"}`}>
                   <Store className="h-4.5 w-4.5" />
                 </div>
                 <div>
-                  <div className="text-sm font-semibold text-foreground">Vendor</div>
-                  <div className="text-xs text-muted-foreground">Offer wedding services</div>
+                  <div className="text-sm font-semibold text-[#161616]">Vendor</div>
+                  <div className="text-xs text-[#6b6b6b]">Offer wedding services</div>
                 </div>
               </label>
             </RadioGroup>
@@ -229,7 +229,7 @@ function SignUpContent() {
               variant="outline"
               disabled={isGoogleLoading || isLoading}
               onClick={handleGoogleSignUp}
-              className="flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border-border/70 bg-background/70 font-medium text-foreground hover:bg-background"
+              className="flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border-[#d9d4ce] bg-background/70 font-medium text-[#161616] hover:bg-background"
             >
               {isGoogleLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -246,73 +246,73 @@ function SignUpContent() {
 
             <div className="relative my-6">
               <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-border/60" />
+                <span className="w-full border-t border-[#e8e4df]" />
               </div>
               <div className="relative flex justify-center text-xs uppercase tracking-[0.14em]">
-                <span className="bg-card/70 px-3 text-muted-foreground">or sign up with email</span>
+                <span className="bg-card/70 px-3 text-[#6b6b6b]">or sign up with email</span>
               </div>
             </div>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <Label htmlFor="name" className="text-sm font-medium text-foreground">Full Name</Label>
+              <Label htmlFor="name" className="text-sm font-medium text-[#161616]">Full Name</Label>
               <div className="relative mt-1.5">
-                <UserIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <Input id="name" type="text" required placeholder="Jane Doe" value={name} onChange={(e) => setName(e.target.value)} className="h-11 rounded-xl border-border/70 bg-background/70 pl-10" />
+                <UserIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b6b6b]" />
+                <Input id="name" type="text" required placeholder="Jane Doe" value={name} onChange={(e) => setName(e.target.value)} className="h-11 rounded-xl border-[#d9d4ce] bg-background/70 pl-10" />
               </div>
             </div>
 
             {role === "vendor" && (
               <div>
-                <Label htmlFor="businessName" className="text-sm font-medium text-foreground">Business / Studio Name</Label>
+                <Label htmlFor="businessName" className="text-sm font-medium text-[#161616]">Business / Studio Name</Label>
                 <div className="relative mt-1.5">
-                  <Briefcase className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                  <Input id="businessName" type="text" required placeholder="Grand Mirage Weddings" value={businessName} onChange={(e) => setBusinessName(e.target.value)} className="h-11 rounded-xl border-border/70 bg-background/70 pl-10" />
+                  <Briefcase className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b6b6b]" />
+                  <Input id="businessName" type="text" required placeholder="Grand Mirage Weddings" value={businessName} onChange={(e) => setBusinessName(e.target.value)} className="h-11 rounded-xl border-[#d9d4ce] bg-background/70 pl-10" />
                 </div>
               </div>
             )}
 
             <div>
-              <Label htmlFor="email" className="text-sm font-medium text-foreground">Email Address</Label>
+              <Label htmlFor="email" className="text-sm font-medium text-[#161616]">Email Address</Label>
               <div className="relative mt-1.5">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <Input id="email" type="email" required placeholder="jane@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className="h-11 rounded-xl border-border/70 bg-background/70 pl-10" />
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b6b6b]" />
+                <Input id="email" type="email" required placeholder="jane@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className="h-11 rounded-xl border-[#d9d4ce] bg-background/70 pl-10" />
               </div>
             </div>
 
             <div>
-              <Label htmlFor="password" className="text-sm font-medium text-foreground">Password</Label>
+              <Label htmlFor="password" className="text-sm font-medium text-[#161616]">Password</Label>
               <div className="relative mt-1.5">
-                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <Input id="password" type="password" required placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} className="h-11 rounded-xl border-border/70 bg-background/70 pl-10" />
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b6b6b]" />
+                <Input id="password" type="password" required placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} className="h-11 rounded-xl border-[#d9d4ce] bg-background/70 pl-10" />
               </div>
               <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
-                <span className={`flex items-center gap-1 ${hasMinLength ? "font-medium text-emerald-600" : "text-muted-foreground"}`}>
+                <span className={`flex items-center gap-1 ${hasMinLength ? "font-medium text-emerald-600" : "text-[#6b6b6b]"}`}>
                   <CheckCircle2 className="h-3.5 w-3.5" /> 6+ characters
                 </span>
-                <span className={`flex items-center gap-1 ${hasUppercase ? "font-medium text-emerald-600" : "text-muted-foreground"}`}>
+                <span className={`flex items-center gap-1 ${hasUppercase ? "font-medium text-emerald-600" : "text-[#6b6b6b]"}`}>
                   <CheckCircle2 className="h-3.5 w-3.5" /> 1 uppercase
                 </span>
-                <span className={`flex items-center gap-1 ${hasLowercase ? "font-medium text-emerald-600" : "text-muted-foreground"}`}>
+                <span className={`flex items-center gap-1 ${hasLowercase ? "font-medium text-emerald-600" : "text-[#6b6b6b]"}`}>
                   <CheckCircle2 className="h-3.5 w-3.5" /> 1 lowercase
                 </span>
               </div>
             </div>
 
             <div>
-              <Label htmlFor="image" className="text-sm font-medium text-foreground">Profile Photo (Optional)</Label>
+              <Label htmlFor="image" className="text-sm font-medium text-[#161616]">Profile Photo (Optional)</Label>
               <div className="mt-1.5 flex items-center gap-3">
                 {imagePreview ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={imagePreview} alt="Preview" className="h-12 w-12 rounded-xl object-cover ring-2 ring-primary/20" />
                 ) : (
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-dashed border-border bg-muted/50 text-muted-foreground">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-dashed border-border bg-[#f7f5f2]/50 text-[#6b6b6b]">
                     <Upload className="h-5 w-5" />
                   </div>
                 )}
                 <div className="flex-1">
-                  <Input id="image" type="file" accept="image/*" onChange={handleImageChange} className="h-10 cursor-pointer rounded-xl border-border/70 bg-background/70 text-xs file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-muted file:px-3 file:py-1.5 file:text-xs file:font-medium" />
+                  <Input id="image" type="file" accept="image/*" onChange={handleImageChange} className="h-10 cursor-pointer rounded-xl border-[#d9d4ce] bg-background/70 text-xs file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-[#f7f5f2] file:px-3 file:py-1.5 file:text-xs file:font-medium" />
                 </div>
               </div>
             </div>
@@ -329,7 +329,7 @@ function SignUpContent() {
             </Button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-muted-foreground">
+          <p className="mt-6 text-center text-sm text-[#6b6b6b]">
             Already have an account?{" "}
             <Link href={callbackUrl ? `/sign-in?callbackUrl=${encodeURIComponent(callbackUrl)}` : "/sign-in"} className="font-semibold text-primary hover:text-primary/80">
               Sign In

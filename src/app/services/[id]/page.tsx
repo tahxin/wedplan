@@ -129,14 +129,14 @@ function ServiceDetailsContent({
   const minDate = tomorrow.toISOString().split("T")[0];
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground">
+    <div className="min-h-screen flex flex-col bg-white text-[#161616]">
       <Navbar />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
         <div className="mb-6">
           <Link
             href="/services"
-            className="inline-flex items-center text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+            className="inline-flex items-center text-sm font-medium text-[#6b6b6b] transition-colors hover:text-primary"
           >
             <ChevronLeft className="mr-1 h-4 w-4" />
             Back to all wedding services
@@ -144,19 +144,19 @@ function ServiceDetailsContent({
         </div>
 
         {loading ? (
-          <div className="flex flex-col items-center justify-center gap-3 py-28 text-muted-foreground">
+          <div className="flex flex-col items-center justify-center gap-3 py-28 text-[#6b6b6b]">
             <Loader2 className="h-8 w-8 animate-spin text-primary" />
             <p className="text-sm font-medium">Loading service details...</p>
           </div>
         ) : !service ? (
-          <div className="mx-auto max-w-lg space-y-4 rounded-3xl border border-border/70 bg-card/50 p-10 text-center shadow-sm sm:p-12">
+          <div className="mx-auto max-w-lg space-y-4 rounded-[10px] border border-[#d9d4ce] bg-white p-10 text-center shadow-sm sm:p-12">
             <AlertCircle className="mx-auto h-10 w-10 text-primary" />
-            <h2 className="font-serif text-3xl font-semibold text-foreground">Service Not Found</h2>
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <h2 className="font-serif text-3xl font-semibold text-[#161616]">Service Not Found</h2>
+            <p className="text-sm leading-relaxed text-[#6b6b6b]">
               The service you requested may have been removed or is temporarily unavailable.
             </p>
             <Link href="/services">
-              <Button className="mt-2 rounded-full bg-primary text-primary-foreground hover:bg-primary/90">
+              <Button className="mt-2 rounded-full bg-[#161616] text-white hover:bg-[#333]">
                 Browse Other Services
               </Button>
             </Link>
@@ -165,7 +165,7 @@ function ServiceDetailsContent({
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="space-y-6 lg:col-span-7 xl:col-span-8">
               <div className="space-y-3">
-                <div className="aspect-[16/10] overflow-hidden rounded-[2rem] border border-border/60 bg-muted shadow-xl shadow-primary/5">
+                <div className="aspect-[16/10] overflow-hidden rounded-[2rem] border border-[#e8e4df] bg-[#f7f5f2] shadow-xl shadow-primary/5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={images[activeImageIndex]}
@@ -194,45 +194,45 @@ function ServiceDetailsContent({
                 )}
               </div>
 
-              <div className="space-y-5 rounded-3xl border border-border/60 bg-card/50 p-6 shadow-sm backdrop-blur-sm sm:p-8">
+              <div className="space-y-5 rounded-[10px] border border-[#e8e4df] bg-white p-6 shadow-sm backdrop-blur-sm sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <Badge variant="outline" className="border-primary/20 bg-primary/5 px-3 py-1 font-semibold text-primary">
                     {service.category}
                   </Badge>
-                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-1.5 text-sm text-[#6b6b6b]">
                     <MapPin className="h-4 w-4 text-primary" />
                     <span>{service.location}</span>
                   </div>
                 </div>
 
-                <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl">
+                <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight text-[#161616] sm:text-5xl">
                   {service.serviceName}
                 </h1>
 
-                <div className="border-t border-border/60 pt-5">
-                  <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                <div className="border-t border-[#e8e4df] pt-5">
+                  <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#6b6b6b]">
                     Description & Offerings
                   </h3>
-                  <div className="whitespace-pre-line text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  <div className="whitespace-pre-line text-sm leading-relaxed text-[#6b6b6b] sm:text-base">
                     {service.description}
                   </div>
                 </div>
               </div>
 
               {service.vendor && (
-                <div className="space-y-4 rounded-3xl border border-border/60 bg-card/50 p-6 shadow-sm backdrop-blur-sm sm:p-8">
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                <div className="space-y-4 rounded-[10px] border border-[#e8e4df] bg-white p-6 shadow-sm backdrop-blur-sm sm:p-8">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6b6b6b]">
                     Service Provider
                   </h3>
                   <div className="flex items-center gap-4">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-lg font-semibold text-primary ring-1 ring-primary/15">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-lg font-semibold text-primary ring-1 ring-primary/15">
                       {service.vendor.businessName?.[0] || service.vendor.name[0]}
                     </div>
                     <div className="min-w-0">
-                      <h4 className="truncate text-xl font-semibold text-foreground">
+                      <h4 className="truncate text-xl font-semibold text-[#161616]">
                         {service.vendor.businessName || service.vendor.name}
                       </h4>
-                      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#6b6b6b]">
                         <span className="inline-flex items-center gap-1"><Store className="h-3.5 w-3.5" /> Verified Wedding Vendor</span>
                         <span className="text-border">•</span>
                         <span className="inline-flex items-center gap-1"><Mail className="h-3.5 w-3.5" /> {service.vendor.email}</span>
@@ -244,56 +244,56 @@ function ServiceDetailsContent({
             </div>
 
             <div className="lg:col-span-5 xl:col-span-4">
-              <div className="sticky top-24 space-y-6 rounded-3xl border border-primary/15 bg-card/70 p-6 shadow-xl shadow-primary/5 backdrop-blur-md sm:p-8">
+              <div className="sticky top-24 space-y-6 rounded-[10px] border border-primary/15 bg-card/70 p-6 shadow-xl shadow-primary/5 backdrop-blur-md sm:p-8">
                 <div>
-                  <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.18em] text-[#6b6b6b]">
                     Investment
                   </span>
                   <div className="flex items-baseline gap-2">
-                    <span className="font-serif text-4xl font-semibold text-foreground sm:text-5xl">
+                    <span className="font-serif text-4xl font-semibold text-[#161616] sm:text-5xl">
                       ${service.price.toLocaleString()}
                     </span>
-                    <span className="text-sm text-muted-foreground">/ package</span>
+                    <span className="text-sm text-[#6b6b6b]">/ package</span>
                   </div>
                 </div>
 
-                <div className="border-t border-border/60 pt-5">
-                  <h3 className="mb-1 text-lg font-semibold text-foreground">Request a Booking</h3>
-                  <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
+                <div className="border-t border-[#e8e4df] pt-5">
+                  <h3 className="mb-1 text-lg font-semibold text-[#161616]">Request a Booking</h3>
+                  <p className="mb-4 text-sm leading-relaxed text-[#6b6b6b]">
                     Submit your celebration date and location to inquire directly with this vendor.
                   </p>
 
                   {sessionLoading ? (
-                    <div className="flex items-center justify-center py-6 text-muted-foreground">
+                    <div className="flex items-center justify-center py-6 text-[#6b6b6b]">
                       <Loader2 className="h-5 w-5 animate-spin text-primary" />
                     </div>
                   ) : !session ? (
-                    <div className="space-y-3 rounded-2xl border border-border/60 bg-background/60 p-5 text-center">
+                    <div className="space-y-3 rounded-xl border border-[#e8e4df] bg-background/60 p-5 text-center">
                       <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15">
                         <LogoMark className="h-6 w-6" />
                       </div>
-                      <p className="text-sm leading-relaxed text-muted-foreground">
+                      <p className="text-sm leading-relaxed text-[#6b6b6b]">
                         Please sign in with your customer account to submit a booking inquiry.
                       </p>
                       <Link href={`/sign-in?callbackUrl=/services/${id}`} className="block">
-                        <Button className="w-full rounded-xl bg-primary text-primary-foreground hover:bg-primary/90">
+                        <Button className="w-full rounded-xl bg-[#161616] text-white hover:bg-[#333]">
                           Sign In to Book
                         </Button>
                       </Link>
                     </div>
                   ) : isOwner ? (
-                    <div className="rounded-2xl border border-amber-200/70 bg-amber-50/70 p-4 text-sm text-amber-900">
+                    <div className="rounded-xl border border-amber-200/70 bg-amber-50/70 p-4 text-sm text-amber-900">
                       <strong>Vendor Notice:</strong> This is your published service. You cannot book your own offering.
                     </div>
                   ) : isVendorOrAdmin ? (
-                    <div className="rounded-2xl border border-border/60 bg-background/60 p-4 text-sm text-muted-foreground">
+                    <div className="rounded-xl border border-[#e8e4df] bg-background/60 p-4 text-sm text-[#6b6b6b]">
                       Booking is reserved for customer accounts. Please switch to a customer account to submit reservations.
                     </div>
                   ) : bookingSuccess ? (
-                    <div className="space-y-3 rounded-2xl border border-emerald-200/70 bg-emerald-50/70 p-6 text-center">
+                    <div className="space-y-3 rounded-xl border border-emerald-200/70 bg-emerald-50/70 p-6 text-center">
                       <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
-                      <h4 className="text-base font-semibold text-foreground">Request Sent!</h4>
-                      <p className="text-sm leading-relaxed text-muted-foreground">
+                      <h4 className="text-base font-semibold text-[#161616]">Request Sent!</h4>
+                      <p className="text-sm leading-relaxed text-[#6b6b6b]">
                         Your booking request has been delivered to the vendor. You can track status in your dashboard.
                       </p>
                       <Link href="/dashboard/customer">
@@ -305,11 +305,11 @@ function ServiceDetailsContent({
                   ) : (
                     <form onSubmit={handleBookingSubmit} className="space-y-4">
                       <div>
-                        <Label htmlFor="eventDate" className="text-sm font-medium text-foreground">
+                        <Label htmlFor="eventDate" className="text-sm font-medium text-[#161616]">
                           Celebration Date
                         </Label>
                         <div className="relative mt-1.5">
-                          <Calendar className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                          <Calendar className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b6b6b]" />
                           <Input
                             id="eventDate"
                             type="date"
@@ -317,17 +317,17 @@ function ServiceDetailsContent({
                             required
                             value={eventDate}
                             onChange={(e) => setEventDate(e.target.value)}
-                            className="h-11 rounded-xl border-border/70 bg-background/70 pl-9 text-sm"
+                            className="h-11 rounded-xl border-[#d9d4ce] bg-background/70 pl-9 text-sm"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <Label htmlFor="eventLocation" className="text-sm font-medium text-foreground">
+                        <Label htmlFor="eventLocation" className="text-sm font-medium text-[#161616]">
                           Event Location / Venue
                         </Label>
                         <div className="relative mt-1.5">
-                          <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                          <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b6b6b]" />
                           <Input
                             id="eventLocation"
                             type="text"
@@ -335,13 +335,13 @@ function ServiceDetailsContent({
                             placeholder="e.g. The Rosewood Estate, Dallas TX"
                             value={eventLocation}
                             onChange={(e) => setEventLocation(e.target.value)}
-                            className="h-11 rounded-xl border-border/70 bg-background/70 pl-9 text-sm"
+                            className="h-11 rounded-xl border-[#d9d4ce] bg-background/70 pl-9 text-sm"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <Label htmlFor="message" className="text-sm font-medium text-foreground">
+                        <Label htmlFor="message" className="text-sm font-medium text-[#161616]">
                           Vision & Notes (Optional)
                         </Label>
                         <Textarea
@@ -350,7 +350,7 @@ function ServiceDetailsContent({
                           placeholder="Tell the vendor about your guest count, schedule, or theme..."
                           value={message}
                           onChange={(e) => setMessage(e.target.value)}
-                          className="mt-1.5 rounded-xl border-border/70 bg-background/70 text-sm"
+                          className="mt-1.5 rounded-xl border-[#d9d4ce] bg-background/70 text-sm"
                         />
                       </div>
 
@@ -372,7 +372,7 @@ function ServiceDetailsContent({
                   )}
                 </div>
 
-                <div className="space-y-2 border-t border-border/60 pt-4 text-xs text-muted-foreground sm:text-sm">
+                <div className="space-y-2 border-t border-[#e8e4df] pt-4 text-xs text-[#6b6b6b] sm:text-sm">
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="h-4 w-4 shrink-0 text-primary" />
                     <span>Vendor response time: usually within 24h</span>

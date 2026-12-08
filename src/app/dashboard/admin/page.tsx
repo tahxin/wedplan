@@ -206,7 +206,7 @@ function AdminDashboardPage() {
   });
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-white text-[#161616]">
       <Navbar />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
@@ -214,50 +214,50 @@ function AdminDashboardPage() {
           <Badge variant="outline" className="w-fit border-primary/20 bg-primary/5 px-3 py-1 text-primary">
             <ShieldCheck className="mr-1.5 h-3.5 w-3.5" /> System Administration
           </Badge>
-          <h1 className="font-serif text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#161616] sm:text-5xl">
             WedPlan Management Console
           </h1>
-          <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p className="max-w-3xl text-sm leading-relaxed text-[#6b6b6b] sm:text-base">
             Review published wedding services, manage user accounts, and inspect platform transactions.
           </p>
         </div>
 
         {loading || sessionPending ? (
-          <div className="flex flex-col items-center justify-center gap-3 py-24 text-muted-foreground">
+          <div className="flex flex-col items-center justify-center gap-3 py-24 text-[#6b6b6b]">
             <Loader2 className="h-8 w-8 animate-spin text-primary" />
             <p className="text-sm font-medium">Loading administrative records...</p>
           </div>
         ) : (
           <div className="space-y-8">
             <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
-              <div className="rounded-2xl border border-border/60 bg-card/50 p-4 shadow-sm backdrop-blur-sm">
-                <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Total Users</span>
-                <p className="text-2xl font-semibold text-foreground">{overview?.totalUsers ?? 0}</p>
+              <div className="rounded-xl border border-[#e8e4df] bg-white p-4 shadow-sm backdrop-blur-sm">
+                <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b6b6b]">Total Users</span>
+                <p className="text-2xl font-semibold text-[#161616]">{overview?.totalUsers ?? 0}</p>
               </div>
-              <div className="rounded-2xl border border-border/60 bg-card/50 p-4 shadow-sm backdrop-blur-sm">
-                <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Vendors</span>
+              <div className="rounded-xl border border-[#e8e4df] bg-white p-4 shadow-sm backdrop-blur-sm">
+                <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b6b6b]">Vendors</span>
                 <p className="text-2xl font-semibold text-amber-700">{overview?.totalVendors ?? 0}</p>
               </div>
-              <div className="rounded-2xl border border-border/60 bg-card/50 p-4 shadow-sm backdrop-blur-sm">
-                <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Customers</span>
+              <div className="rounded-xl border border-[#e8e4df] bg-white p-4 shadow-sm backdrop-blur-sm">
+                <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b6b6b]">Customers</span>
                 <p className="text-2xl font-semibold text-primary">{overview?.totalCustomers ?? 0}</p>
               </div>
-              <div className="rounded-2xl border border-border/60 bg-card/50 p-4 shadow-sm backdrop-blur-sm">
-                <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Total Services</span>
-                <p className="text-2xl font-semibold text-foreground">{overview?.totalServices ?? 0}</p>
+              <div className="rounded-xl border border-[#e8e4df] bg-white p-4 shadow-sm backdrop-blur-sm">
+                <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b6b6b]">Total Services</span>
+                <p className="text-2xl font-semibold text-[#161616]">{overview?.totalServices ?? 0}</p>
               </div>
-              <div className="rounded-2xl border border-border/60 bg-card/50 p-4 shadow-sm backdrop-blur-sm">
-                <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Pending Reviews</span>
+              <div className="rounded-xl border border-[#e8e4df] bg-white p-4 shadow-sm backdrop-blur-sm">
+                <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b6b6b]">Pending Reviews</span>
                 <p className="text-2xl font-semibold text-rose-700">{overview?.pendingServices ?? 0}</p>
               </div>
-              <div className="rounded-2xl border border-border/60 bg-card/50 p-4 shadow-sm backdrop-blur-sm">
-                <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Transactions</span>
+              <div className="rounded-xl border border-[#e8e4df] bg-white p-4 shadow-sm backdrop-blur-sm">
+                <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b6b6b]">Transactions</span>
                 <p className="text-2xl font-semibold text-emerald-700">{overview?.totalTransactions ?? 0}</p>
               </div>
             </div>
 
             <Tabs value={activeTab} onValueChange={(val) => router.push(`/dashboard/admin?tab=${val}`)} className="space-y-6">
-              <TabsList className="h-auto w-full flex-wrap justify-start gap-1.5 rounded-2xl border border-border/60 bg-card/50 p-1.5 shadow-sm backdrop-blur-sm sm:w-fit">
+              <TabsList className="h-auto w-full flex-wrap justify-start gap-1.5 rounded-xl border border-[#e8e4df] bg-white p-1.5 shadow-sm backdrop-blur-sm sm:w-fit">
                 <TabsTrigger value="services" className="rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm">
                   <Layers className="mr-1.5 h-3.5 w-3.5" />
                   Services Moderation ({overview?.pendingServices ? `${overview.pendingServices} Pending` : services.length})
@@ -273,11 +273,11 @@ function AdminDashboardPage() {
               </TabsList>
 
               <TabsContent value="services" className="space-y-4">
-                <div className="overflow-hidden rounded-3xl border border-border/60 bg-card/50 shadow-sm backdrop-blur-sm">
-                  <div className="flex flex-col justify-between gap-4 border-b border-border/60 p-6 sm:flex-row sm:items-center">
+                <div className="overflow-hidden rounded-[10px] border border-[#e8e4df] bg-white shadow-sm backdrop-blur-sm">
+                  <div className="flex flex-col justify-between gap-4 border-b border-[#e8e4df] p-6 sm:flex-row sm:items-center">
                     <div>
-                      <h2 className="text-xl font-semibold text-foreground">Services Review Queue</h2>
-                      <p className="mt-0.5 text-sm text-muted-foreground">
+                      <h2 className="text-xl font-semibold text-[#161616]">Services Review Queue</h2>
+                      <p className="mt-0.5 text-sm text-[#6b6b6b]">
                         Approve or reject vendor offerings before they are visible to customers.
                       </p>
                     </div>
@@ -286,7 +286,7 @@ function AdminDashboardPage() {
                       <select
                         value={serviceStatusFilter}
                         onChange={(e) => setServiceStatusFilter(e.target.value)}
-                        className="h-10 cursor-pointer rounded-xl border border-border/70 bg-background/70 px-3 text-sm font-medium text-foreground outline-none focus:ring-2 focus:ring-ring"
+                        className="h-10 cursor-pointer rounded-xl border border-[#d9d4ce] bg-background/70 px-3 text-sm font-medium text-[#161616] outline-none focus:ring-2 focus:ring-ring"
                       >
                         <option value="all">All Statuses</option>
                         <option value="pending">Pending Approval</option>
@@ -299,7 +299,7 @@ function AdminDashboardPage() {
                   {filteredServices.length === 0 ? (
                     <div className="space-y-2 p-10 text-center sm:p-14">
                       <Layers className="mx-auto h-10 w-10 text-primary/35" />
-                      <p className="text-sm font-medium text-foreground">No services match the filter</p>
+                      <p className="text-sm font-medium text-[#161616]">No services match the filter</p>
                     </div>
                   ) : (
                     <div className="divide-y divide-border/50">
@@ -309,7 +309,7 @@ function AdminDashboardPage() {
                           className="flex flex-col justify-between gap-5 p-6 transition-colors hover:bg-background/40 lg:flex-row lg:items-center"
                         >
                           <div className="flex flex-1 items-start gap-4">
-                            <div className="h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-muted ring-1 ring-border/50">
+                            <div className="h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-[#f7f5f2] ring-1 ring-border/50">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img
                                 src={
@@ -323,23 +323,23 @@ function AdminDashboardPage() {
 
                             <div className="min-w-0 space-y-1.5">
                               <div className="flex flex-wrap items-center gap-2">
-                                <h3 className="text-base font-semibold text-foreground">{service.serviceName}</h3>
-                                <Badge variant="outline" className="text-[10px] border-border/70 text-muted-foreground">
+                                <h3 className="text-base font-semibold text-[#161616]">{service.serviceName}</h3>
+                                <Badge variant="outline" className="text-[10px] border-[#d9d4ce] text-[#6b6b6b]">
                                   {service.category}
                                 </Badge>
-                                <span className="text-sm font-semibold text-foreground">${service.price.toLocaleString()}</span>
+                                <span className="text-sm font-semibold text-[#161616]">${service.price.toLocaleString()}</span>
                               </div>
 
                               {service.vendor && (
-                                <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                                <p className="flex items-center gap-1.5 text-sm text-[#6b6b6b]">
                                   <Store className="h-3.5 w-3.5" />
                                   <span>
-                                    Vendor: <span className="font-medium text-foreground/85">{service.vendor.businessName || service.vendor.name}</span> ({service.vendor.email})
+                                    Vendor: <span className="font-medium text-[#161616]/85">{service.vendor.businessName || service.vendor.name}</span> ({service.vendor.email})
                                   </span>
                                 </p>
                               )}
 
-                              <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground line-clamp-2">
+                              <p className="max-w-2xl text-sm leading-relaxed text-[#6b6b6b] line-clamp-2">
                                 {service.description}
                               </p>
 
@@ -363,7 +363,7 @@ function AdminDashboardPage() {
                             </div>
                           </div>
 
-                          <div className="flex w-full flex-wrap items-center justify-end gap-2 border-t border-border/50 pt-4 lg:w-auto lg:border-t-0 lg:pt-0">
+                          <div className="flex w-full flex-wrap items-center justify-end gap-2 border-t border-[#ece8e3] pt-4 lg:w-auto lg:border-t-0 lg:pt-0">
                             {service.status !== "approved" && (
                               <Button
                                 size="sm"
@@ -418,28 +418,28 @@ function AdminDashboardPage() {
               </TabsContent>
 
               <TabsContent value="users" className="space-y-4">
-                <div className="overflow-hidden rounded-3xl border border-border/60 bg-card/50 shadow-sm backdrop-blur-sm">
-                  <div className="flex flex-col justify-between gap-4 border-b border-border/60 p-6 sm:flex-row sm:items-center">
+                <div className="overflow-hidden rounded-[10px] border border-[#e8e4df] bg-white shadow-sm backdrop-blur-sm">
+                  <div className="flex flex-col justify-between gap-4 border-b border-[#e8e4df] p-6 sm:flex-row sm:items-center">
                     <div>
-                      <h2 className="text-xl font-semibold text-foreground">Registered Accounts</h2>
-                      <p className="mt-0.5 text-sm text-muted-foreground">Search and moderate customer and vendor access.</p>
+                      <h2 className="text-xl font-semibold text-[#161616]">Registered Accounts</h2>
+                      <p className="mt-0.5 text-sm text-[#6b6b6b]">Search and moderate customer and vendor access.</p>
                     </div>
 
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                       <div className="relative w-full sm:w-64">
-                        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b6b6b]" />
                         <Input
                           placeholder="Search name or email..."
                           value={userSearch}
                           onChange={(e) => setUserSearch(e.target.value)}
-                          className="h-10 rounded-xl border-border/70 bg-background/70 pl-9 text-sm"
+                          className="h-10 rounded-xl border-[#d9d4ce] bg-background/70 pl-9 text-sm"
                         />
                       </div>
 
                       <select
                         value={userRoleFilter}
                         onChange={(e) => setUserRoleFilter(e.target.value)}
-                        className="h-10 cursor-pointer rounded-xl border border-border/70 bg-background/70 px-3 text-sm font-medium text-foreground outline-none focus:ring-2 focus:ring-ring"
+                        className="h-10 cursor-pointer rounded-xl border border-[#d9d4ce] bg-background/70 px-3 text-sm font-medium text-[#161616] outline-none focus:ring-2 focus:ring-ring"
                       >
                         <option value="all">All Roles</option>
                         <option value="customer">Customer</option>
@@ -457,8 +457,8 @@ function AdminDashboardPage() {
                       >
                         <div className="space-y-1.5">
                           <div className="flex flex-wrap items-center gap-2">
-                            <h4 className="text-sm font-semibold text-foreground">{u.name}</h4>
-                            <Badge variant="outline" className="text-[10px] capitalize border-border/70 text-muted-foreground">
+                            <h4 className="text-sm font-semibold text-[#161616]">{u.name}</h4>
+                            <Badge variant="outline" className="text-[10px] capitalize border-[#d9d4ce] text-[#6b6b6b]">
                               {u.role}
                             </Badge>
                             {u.isBlocked ? (
@@ -471,10 +471,10 @@ function AdminDashboardPage() {
                               </span>
                             )}
                           </div>
-                          <p className="text-sm text-muted-foreground">{u.email}</p>
+                          <p className="text-sm text-[#6b6b6b]">{u.email}</p>
                           {u.businessName && (
-                            <p className="text-sm text-muted-foreground">
-                              Studio: <span className="font-medium text-foreground/85">{u.businessName}</span>
+                            <p className="text-sm text-[#6b6b6b]">
+                              Studio: <span className="font-medium text-[#161616]/85">{u.businessName}</span>
                             </p>
                           )}
                         </div>
@@ -511,10 +511,10 @@ function AdminDashboardPage() {
               </TabsContent>
 
               <TabsContent value="transactions" className="space-y-4">
-                <div className="overflow-hidden rounded-3xl border border-border/60 bg-card/50 shadow-sm backdrop-blur-sm">
-                  <div className="border-b border-border/60 p-6">
-                    <h2 className="text-xl font-semibold text-foreground">Platform Payments</h2>
-                    <p className="mt-0.5 text-sm text-muted-foreground">
+                <div className="overflow-hidden rounded-[10px] border border-[#e8e4df] bg-white shadow-sm backdrop-blur-sm">
+                  <div className="border-b border-[#e8e4df] p-6">
+                    <h2 className="text-xl font-semibold text-[#161616]">Platform Payments</h2>
+                    <p className="mt-0.5 text-sm text-[#6b6b6b]">
                       Verified vendor subscriptions processed through Stripe Checkout.
                     </p>
                   </div>
@@ -522,8 +522,8 @@ function AdminDashboardPage() {
                   {transactions.length === 0 ? (
                     <div className="space-y-2 p-10 text-center sm:p-14">
                       <CreditCard className="mx-auto h-10 w-10 text-primary/35" />
-                      <p className="text-sm font-medium text-foreground">No transactions recorded yet</p>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm font-medium text-[#161616]">No transactions recorded yet</p>
+                      <p className="text-sm text-[#6b6b6b]">
                         When vendors upgrade to Premium via Stripe, completed orders appear here.
                       </p>
                     </div>
@@ -536,20 +536,20 @@ function AdminDashboardPage() {
                         >
                           <div className="space-y-1.5">
                             <div className="flex flex-wrap items-center gap-2">
-                              <h4 className="text-sm font-semibold text-foreground">
+                              <h4 className="text-sm font-semibold text-[#161616]">
                                 {tx.vendor?.businessName || tx.vendor?.name || "Vendor Studio"}
                               </h4>
                               <Badge className="bg-emerald-600 text-[10px] text-white hover:bg-emerald-600">
                                 {tx.status.toUpperCase()}
                               </Badge>
                             </div>
-                            <p className="text-sm text-muted-foreground">Vendor: {tx.vendor?.email || "Unknown"}</p>
-                            <p className="font-mono text-xs text-muted-foreground">Session ID: {tx.stripeSessionId}</p>
+                            <p className="text-sm text-[#6b6b6b]">Vendor: {tx.vendor?.email || "Unknown"}</p>
+                            <p className="font-mono text-xs text-[#6b6b6b]">Session ID: {tx.stripeSessionId}</p>
                           </div>
 
                           <div className="text-left sm:text-right">
-                            <span className="text-xl font-semibold text-foreground">${tx.amount.toFixed(2)}</span>
-                            <span className="block text-sm text-muted-foreground">
+                            <span className="text-xl font-semibold text-[#161616]">${tx.amount.toFixed(2)}</span>
+                            <span className="block text-sm text-[#6b6b6b]">
                               {new Date(tx.createdAt).toLocaleDateString(undefined, { dateStyle: "medium" })}
                             </span>
                           </div>
@@ -570,7 +570,7 @@ function AdminDashboardPage() {
           if (!open) setServiceToDelete(null);
         }}
       >
-        <AlertDialogContent className="rounded-2xl border-border/60 bg-card">
+        <AlertDialogContent className="rounded-xl border-[#e8e4df] bg-card">
           <AlertDialogHeader>
             <AlertDialogTitle>Delete this service?</AlertDialogTitle>
             <AlertDialogDescription>

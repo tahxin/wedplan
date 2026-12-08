@@ -321,7 +321,7 @@ function VendorDashboardContent() {
   const isPremium = overview?.currentPlan === "premium";
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-screen flex-col bg-white text-[#161616]">
       <Navbar />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
@@ -336,15 +336,15 @@ function VendorDashboardContent() {
                   <Crown className="h-3.5 w-3.5" /> PREMIUM PARTNER
                 </span>
               ) : (
-                <span className="inline-flex items-center rounded-full border border-border/70 bg-muted/40 px-3 py-1 text-[11px] font-semibold text-foreground/80">
+                <span className="inline-flex items-center rounded-full border border-[#d9d4ce] bg-[#f7f5f2]/40 px-3 py-1 text-[11px] font-semibold text-[#161616]/80">
                   FREE PLAN (Max 3 Active)
                 </span>
               )}
             </div>
-            <h1 className="font-serif text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#161616] sm:text-5xl">
               {user?.businessName || user?.name || "Vendor Studio"}
             </h1>
-            <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <p className="max-w-3xl text-sm leading-relaxed text-[#6b6b6b] sm:text-base">
               Manage your published wedding offerings, respond to client inquiries, and scale your business.
             </p>
           </div>
@@ -376,7 +376,7 @@ function VendorDashboardContent() {
         </div>
 
         {loading || sessionPending ? (
-          <div className="flex flex-col items-center justify-center gap-3 py-24 text-muted-foreground">
+          <div className="flex flex-col items-center justify-center gap-3 py-24 text-[#6b6b6b]">
             <Loader2 className="h-8 w-8 animate-spin text-primary" />
             <p className="text-sm font-medium">Loading vendor portal...</p>
           </div>
@@ -385,32 +385,32 @@ function VendorDashboardContent() {
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 sm:gap-5">
               <Link
                 href="/dashboard/vendor?tab=services"
-                className="rounded-3xl border border-border/60 bg-card/50 p-5 text-left shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-primary/20 hover:bg-card/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="rounded-[10px] border border-[#e8e4df] bg-white p-5 text-left shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-primary/20 hover:bg-card/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
               >
-                <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.14em] text-[#6b6b6b]">
                   Total Services
                 </span>
-                <p className="text-3xl font-semibold text-foreground">{overview?.totalServices ?? 0}</p>
+                <p className="text-3xl font-semibold text-[#161616]">{overview?.totalServices ?? 0}</p>
               </Link>
 
               <Link
                 href="/dashboard/vendor?tab=services"
-                className="rounded-3xl border border-border/60 bg-card/50 p-5 text-left shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-primary/20 hover:bg-card/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="rounded-[10px] border border-[#e8e4df] bg-white p-5 text-left shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-primary/20 hover:bg-card/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
               >
-                <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.14em] text-[#6b6b6b]">
                   Active Services
                 </span>
                 <p className="text-3xl font-semibold text-emerald-700">
                   {overview?.activeServices ?? 0}
-                  {!isPremium && <span className="ml-1 text-xs font-normal text-muted-foreground">/ 3 max</span>}
+                  {!isPremium && <span className="ml-1 text-xs font-normal text-[#6b6b6b]">/ 3 max</span>}
                 </p>
               </Link>
 
               <Link
                 href="/dashboard/vendor?tab=bookings"
-                className="rounded-3xl border border-border/60 bg-card/50 p-5 text-left shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-primary/20 hover:bg-card/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="rounded-[10px] border border-[#e8e4df] bg-white p-5 text-left shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-primary/20 hover:bg-card/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
               >
-                <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.14em] text-[#6b6b6b]">
                   Pending Requests
                 </span>
                 <p className="text-3xl font-semibold text-amber-700">{overview?.pendingRequests ?? 0}</p>
@@ -418,9 +418,9 @@ function VendorDashboardContent() {
 
               <Link
                 href="/dashboard/vendor?tab=bookings"
-                className="rounded-3xl border border-border/60 bg-card/50 p-5 text-left shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-primary/20 hover:bg-card/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="rounded-[10px] border border-[#e8e4df] bg-white p-5 text-left shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-primary/20 hover:bg-card/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
               >
-                <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.14em] text-[#6b6b6b]">
                   Accepted Bookings
                 </span>
                 <p className="text-3xl font-semibold text-primary">{overview?.acceptedBookings ?? 0}</p>
@@ -432,7 +432,7 @@ function VendorDashboardContent() {
               onValueChange={(v) => setActiveTab(v as "services" | "bookings" | "subscription")}
               className="space-y-6"
             >
-              <TabsList className="h-auto w-full flex-wrap justify-start gap-1.5 rounded-2xl border border-border/60 bg-card/50 p-1.5 shadow-sm backdrop-blur-sm sm:w-fit">
+              <TabsList className="h-auto w-full flex-wrap justify-start gap-1.5 rounded-xl border border-[#e8e4df] bg-white p-1.5 shadow-sm backdrop-blur-sm sm:w-fit">
                 <TabsTrigger value="services" className="rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm">
                   My Services ({services.length})
                 </TabsTrigger>
@@ -445,11 +445,11 @@ function VendorDashboardContent() {
               </TabsList>
 
               <TabsContent value="services" className="space-y-4">
-                <div className="overflow-hidden rounded-3xl border border-border/60 bg-card/50 shadow-sm backdrop-blur-sm">
-                  <div className="flex items-center justify-between border-b border-border/60 p-6">
+                <div className="overflow-hidden rounded-[10px] border border-[#e8e4df] bg-white shadow-sm backdrop-blur-sm">
+                  <div className="flex items-center justify-between border-b border-[#e8e4df] p-6">
                     <div>
-                      <h2 className="text-xl font-semibold text-foreground">Published Wedding Services</h2>
-                      <p className="mt-0.5 text-sm text-muted-foreground">
+                      <h2 className="text-xl font-semibold text-[#161616]">Published Wedding Services</h2>
+                      <p className="mt-0.5 text-sm text-[#6b6b6b]">
                         Services submitted by your studio. Once approved by admins, they appear in public search.
                       </p>
                     </div>
@@ -458,13 +458,13 @@ function VendorDashboardContent() {
                   {services.length === 0 ? (
                     <div className="space-y-3 p-10 text-center sm:p-14">
                       <Store className="mx-auto h-10 w-10 text-primary/35" />
-                      <h3 className="text-lg font-semibold text-foreground">No services published yet</h3>
-                      <p className="mx-auto max-w-sm text-sm leading-relaxed text-muted-foreground">
+                      <h3 className="text-lg font-semibold text-[#161616]">No services published yet</h3>
+                      <p className="mx-auto max-w-sm text-sm leading-relaxed text-[#6b6b6b]">
                         Start reaching couples by publishing your wedding packages and photography or venue listings.
                       </p>
                       <Button
                         onClick={() => setIsAddingService(true)}
-                        className="mt-2 rounded-full bg-primary px-6 text-primary-foreground hover:bg-primary/90"
+                        className="mt-2 rounded-full bg-[#161616] px-6 text-white hover:bg-[#333]"
                       >
                         <Plus className="mr-1.5 h-4 w-4" /> Add Your First Service
                       </Button>
@@ -477,7 +477,7 @@ function VendorDashboardContent() {
                           className="flex flex-col justify-between gap-5 p-6 transition-colors hover:bg-background/40 md:flex-row md:items-center"
                         >
                           <div className="flex flex-1 items-start gap-4">
-                            <div className="h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-muted ring-1 ring-border/50">
+                            <div className="h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-[#f7f5f2] ring-1 ring-border/50">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img
                                 src={
@@ -491,18 +491,18 @@ function VendorDashboardContent() {
 
                             <div className="min-w-0 space-y-1.5">
                               <div className="flex flex-wrap items-center gap-2">
-                                <h3 className="text-base font-semibold text-foreground">{service.serviceName}</h3>
-                                <Badge variant="outline" className="text-[10px] border-border/70 text-muted-foreground">
+                                <h3 className="text-base font-semibold text-[#161616]">{service.serviceName}</h3>
+                                <Badge variant="outline" className="text-[10px] border-[#d9d4ce] text-[#6b6b6b]">
                                   {service.category}
                                 </Badge>
                               </div>
 
-                              <p className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                              <p className="flex flex-wrap items-center gap-2 text-sm text-[#6b6b6b]">
                                 <span className="inline-flex items-center gap-1.5">
                                   <MapPin className="h-3.5 w-3.5" /> {service.location}
                                 </span>
                                 <span className="text-border">•</span>
-                                <span className="font-semibold text-foreground">${service.price.toLocaleString()}</span>
+                                <span className="font-semibold text-[#161616]">${service.price.toLocaleString()}</span>
                               </p>
 
                               <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
@@ -521,19 +521,19 @@ function VendorDashboardContent() {
                                     Rejected
                                   </span>
                                 )}
-                                <span className={`text-[11px] font-medium ${service.isActive ? "text-foreground/70" : "italic text-muted-foreground"}`}>
+                                <span className={`text-[11px] font-medium ${service.isActive ? "text-[#161616]/70" : "italic text-[#6b6b6b]"}`}>
                                   {service.isActive ? "Active (Accepting Bookings)" : "Paused"}
                                 </span>
                               </div>
                             </div>
                           </div>
 
-                          <div className="flex w-full flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-4 md:w-auto md:justify-end md:border-t-0 md:pt-0">
+                          <div className="flex w-full flex-wrap items-center justify-between gap-2 border-t border-[#ece8e3] pt-4 md:w-auto md:justify-end md:border-t-0 md:pt-0">
                             <Button
                               variant="outline"
                               size="sm"
                               onClick={() => handleToggleAvailability(service._id)}
-                              className="rounded-xl border-border/70 bg-background/60 text-xs"
+                              className="rounded-xl border-[#d9d4ce] bg-background/60 text-xs"
                             >
                               {service.isActive ? (
                                 <>
@@ -541,7 +541,7 @@ function VendorDashboardContent() {
                                 </>
                               ) : (
                                 <>
-                                  <ToggleLeft className="mr-1.5 h-4 w-4 text-muted-foreground" /> Activate Listing
+                                  <ToggleLeft className="mr-1.5 h-4 w-4 text-[#6b6b6b]" /> Activate Listing
                                 </>
                               )}
                             </Button>
@@ -550,7 +550,7 @@ function VendorDashboardContent() {
                               variant="outline"
                               size="sm"
                               onClick={() => openEditModal(service)}
-                              className="rounded-xl border-border/70 bg-background/60 text-xs"
+                              className="rounded-xl border-[#d9d4ce] bg-background/60 text-xs"
                               title="Edit service details"
                             >
                               <Pencil className="mr-1.5 h-3.5 w-3.5" /> Edit
@@ -573,10 +573,10 @@ function VendorDashboardContent() {
               </TabsContent>
 
               <TabsContent value="bookings" className="space-y-4">
-                <div className="overflow-hidden rounded-3xl border border-border/60 bg-card/50 shadow-sm backdrop-blur-sm">
-                  <div className="border-b border-border/60 p-6">
-                    <h2 className="text-xl font-semibold text-foreground">Client Booking Requests</h2>
-                    <p className="mt-0.5 text-sm text-muted-foreground">
+                <div className="overflow-hidden rounded-[10px] border border-[#e8e4df] bg-white shadow-sm backdrop-blur-sm">
+                  <div className="border-b border-[#e8e4df] p-6">
+                    <h2 className="text-xl font-semibold text-[#161616]">Client Booking Requests</h2>
+                    <p className="mt-0.5 text-sm text-[#6b6b6b]">
                       Inquiries from couples for your wedding services.
                     </p>
                   </div>
@@ -584,8 +584,8 @@ function VendorDashboardContent() {
                   {bookings.length === 0 ? (
                     <div className="space-y-3 p-10 text-center sm:p-14">
                       <Clock className="mx-auto h-10 w-10 text-primary/35" />
-                      <h3 className="text-lg font-semibold text-foreground">No booking requests yet</h3>
-                      <p className="mx-auto max-w-sm text-sm leading-relaxed text-muted-foreground">
+                      <h3 className="text-lg font-semibold text-[#161616]">No booking requests yet</h3>
+                      <p className="mx-auto max-w-sm text-sm leading-relaxed text-[#6b6b6b]">
                         Inquiries submitted by couples will appear here for review and confirmation.
                       </p>
                     </div>
@@ -598,23 +598,23 @@ function VendorDashboardContent() {
                         >
                           <div className="flex-1 space-y-2">
                             <div className="flex flex-wrap items-center gap-2">
-                              <h3 className="text-base font-semibold text-foreground">
+                              <h3 className="text-base font-semibold text-[#161616]">
                                 {booking.service?.serviceName || "Wedding Service"}
                               </h3>
-                              <Badge variant="outline" className="text-[10px] border-border/70 text-muted-foreground">
+                              <Badge variant="outline" className="text-[10px] border-[#d9d4ce] text-[#6b6b6b]">
                                 {booking.status.toUpperCase()}
                               </Badge>
                             </div>
 
                             {booking.customer && (
-                              <p className="text-sm text-muted-foreground">
-                                <span className="font-medium text-foreground/85">Customer:</span> {booking.customer.name}
-                                <span className="text-muted-foreground"> ({booking.customer.email})</span>
+                              <p className="text-sm text-[#6b6b6b]">
+                                <span className="font-medium text-[#161616]/85">Customer:</span> {booking.customer.name}
+                                <span className="text-[#6b6b6b]"> ({booking.customer.email})</span>
                               </p>
                             )}
 
-                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-                              <span className="inline-flex items-center gap-1.5 font-medium text-foreground/85">
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#6b6b6b]">
+                              <span className="inline-flex items-center gap-1.5 font-medium text-[#161616]/85">
                                 <Calendar className="h-3.5 w-3.5 text-primary" />
                                 {new Date(booking.eventDate).toLocaleDateString(undefined, { dateStyle: "medium" })}
                               </span>
@@ -625,13 +625,13 @@ function VendorDashboardContent() {
                             </div>
 
                             {booking.message && (
-                              <p className="max-w-xl rounded-xl border border-border/50 bg-background/50 p-2.5 text-sm italic text-muted-foreground">
+                              <p className="max-w-xl rounded-xl border border-[#ece8e3] bg-background/50 p-2.5 text-sm italic text-[#6b6b6b]">
                                 &ldquo;{booking.message}&rdquo;
                               </p>
                             )}
                           </div>
 
-                          <div className="flex w-full items-center justify-end gap-2 border-t border-border/50 pt-4 lg:w-auto lg:border-t-0 lg:pt-0">
+                          <div className="flex w-full items-center justify-end gap-2 border-t border-[#ece8e3] pt-4 lg:w-auto lg:border-t-0 lg:pt-0">
                             {booking.status === "pending" ? (
                               <>
                                 <Button
@@ -665,7 +665,7 @@ function VendorDashboardContent() {
                                 </Button>
                               </>
                             ) : (
-                              <span className="text-sm font-medium text-muted-foreground">
+                              <span className="text-sm font-medium text-[#6b6b6b]">
                                 {booking.status === "accepted" ? "Booking Confirmed" : "Booking Closed"}
                               </span>
                             )}
@@ -679,51 +679,51 @@ function VendorDashboardContent() {
 
               <TabsContent value="subscription" className="space-y-6">
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                  <div className="space-y-4 rounded-3xl border border-border/60 bg-card/50 p-6 shadow-sm backdrop-blur-sm">
+                  <div className="space-y-4 rounded-[10px] border border-[#e8e4df] bg-white p-6 shadow-sm backdrop-blur-sm">
                     <div className="flex items-center justify-between gap-3">
-                      <h3 className="text-xl font-semibold text-foreground">Free Tier</h3>
+                      <h3 className="text-xl font-semibold text-[#161616]">Free Tier</h3>
                       {!isPremium && (
-                        <Badge variant="outline" className="border-border/70 bg-muted/40 text-foreground/80">
+                        <Badge variant="outline" className="border-[#d9d4ce] bg-[#f7f5f2]/40 text-[#161616]/80">
                           Current Plan
                         </Badge>
                       )}
                     </div>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
+                    <p className="text-sm leading-relaxed text-[#6b6b6b]">
                       Basic vendor membership to showcase your wedding business.
                     </p>
-                    <div className="text-3xl font-semibold text-foreground">$0</div>
-                    <ul className="space-y-2.5 border-t border-border/60 pt-3 text-sm text-muted-foreground">
+                    <div className="text-3xl font-semibold text-[#161616]">$0</div>
+                    <ul className="space-y-2.5 border-t border-[#e8e4df] pt-3 text-sm text-[#6b6b6b]">
                       <li className="flex items-center gap-2">
                         <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Max 3 Active Services
                       </li>
                       <li className="flex items-center gap-2">
                         <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Direct Booking Requests
                       </li>
-                      <li className="flex items-center gap-2 text-muted-foreground/70">
+                      <li className="flex items-center gap-2 text-[#6b6b6b]/70">
                         <XCircle className="h-4 w-4" /> Unlimited Services
                       </li>
-                      <li className="flex items-center gap-2 text-muted-foreground/70">
+                      <li className="flex items-center gap-2 text-[#6b6b6b]/70">
                         <XCircle className="h-4 w-4" /> Premium Verified Badge
                       </li>
                     </ul>
                   </div>
 
-                  <div className="relative space-y-4 overflow-hidden rounded-3xl border border-amber-300/70 bg-gradient-to-b from-amber-50/70 to-card/60 p-6 shadow-lg shadow-amber-500/5 backdrop-blur-sm">
+                  <div className="relative space-y-4 overflow-hidden rounded-[10px] border border-amber-300/70 bg-gradient-to-b from-amber-50/70 to-card/60 p-6 shadow-lg shadow-amber-500/5 backdrop-blur-sm">
                     <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-amber-200/30 blur-2xl" />
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
                         <Crown className="h-5 w-5 text-amber-600" />
-                        <h3 className="text-xl font-semibold text-foreground">Premium Partner</h3>
+                        <h3 className="text-xl font-semibold text-[#161616]">Premium Partner</h3>
                       </div>
                       {isPremium && <Badge className="bg-amber-600 text-white hover:bg-amber-600">Active Plan</Badge>}
                     </div>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
+                    <p className="text-sm leading-relaxed text-[#6b6b6b]">
                       Scale your wedding studio with unlimited catalog listings & premium visibility.
                     </p>
-                    <div className="font-serif text-4xl font-semibold text-foreground">
-                      $20 <span className="font-sans text-sm font-medium text-muted-foreground">/ one-time</span>
+                    <div className="font-serif text-4xl font-semibold text-[#161616]">
+                      $20 <span className="font-sans text-sm font-medium text-[#6b6b6b]">/ one-time</span>
                     </div>
-                    <ul className="space-y-2.5 border-t border-amber-200/60 pt-3 text-sm text-foreground/85">
+                    <ul className="space-y-2.5 border-t border-amber-200/60 pt-3 text-sm text-[#161616]/85">
                       <li className="flex items-center gap-2 font-medium">
                         <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Publish Unlimited Services
                       </li>
@@ -767,12 +767,12 @@ function VendorDashboardContent() {
 
         {isAddingService && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-            <div className="max-h-[90vh] w-full max-w-lg space-y-5 overflow-y-auto rounded-3xl border border-border/60 bg-card p-6 shadow-2xl sm:p-8">
-              <div className="flex items-center justify-between border-b border-border/60 pb-3">
-                <h3 className="font-serif text-2xl font-semibold text-foreground">Publish Wedding Service</h3>
+            <div className="max-h-[90vh] w-full max-w-lg space-y-5 overflow-y-auto rounded-[10px] border border-[#e8e4df] bg-card p-6 shadow-2xl sm:p-8">
+              <div className="flex items-center justify-between border-b border-[#e8e4df] pb-3">
+                <h3 className="font-serif text-2xl font-semibold text-[#161616]">Publish Wedding Service</h3>
                 <button
                   onClick={() => setIsAddingService(false)}
-                  className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  className="rounded-lg p-1.5 text-[#6b6b6b] transition-colors hover:bg-[#f7f5f2] hover:text-[#161616]"
                 >
                   ✕
                 </button>
@@ -780,7 +780,7 @@ function VendorDashboardContent() {
 
               <form onSubmit={handleCreateService} className="space-y-4">
                 <div>
-                  <Label htmlFor="srv-name" className="text-sm font-medium text-foreground">
+                  <Label htmlFor="srv-name" className="text-sm font-medium text-[#161616]">
                     Service / Package Name
                   </Label>
                   <Input
@@ -789,20 +789,20 @@ function VendorDashboardContent() {
                     placeholder="e.g. Fairytale Castle Ballroom & Catering"
                     value={serviceName}
                     onChange={(e) => setServiceName(e.target.value)}
-                    className="mt-1.5 h-11 rounded-xl border-border/70 bg-background/70 text-sm"
+                    className="mt-1.5 h-11 rounded-xl border-[#d9d4ce] bg-background/70 text-sm"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
-                    <Label htmlFor="srv-cat" className="text-sm font-medium text-foreground">
+                    <Label htmlFor="srv-cat" className="text-sm font-medium text-[#161616]">
                       Category
                     </Label>
                     <select
                       id="srv-cat"
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
-                      className="mt-1.5 h-11 w-full rounded-xl border border-border/70 bg-background/70 px-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-ring"
+                      className="mt-1.5 h-11 w-full rounded-xl border border-[#d9d4ce] bg-background/70 px-3 text-sm text-[#161616] outline-none focus:ring-2 focus:ring-ring"
                     >
                       {CATEGORIES.map((c) => (
                         <option key={c} value={c}>
@@ -813,7 +813,7 @@ function VendorDashboardContent() {
                   </div>
 
                   <div>
-                    <Label htmlFor="srv-price" className="text-sm font-medium text-foreground">
+                    <Label htmlFor="srv-price" className="text-sm font-medium text-[#161616]">
                       Package Price ($ USD)
                     </Label>
                     <Input
@@ -824,13 +824,13 @@ function VendorDashboardContent() {
                       placeholder="2500"
                       value={price}
                       onChange={(e) => setPrice(e.target.value)}
-                      className="mt-1.5 h-11 rounded-xl border-border/70 bg-background/70 text-sm"
+                      className="mt-1.5 h-11 rounded-xl border-[#d9d4ce] bg-background/70 text-sm"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <Label htmlFor="srv-loc" className="text-sm font-medium text-foreground">
+                  <Label htmlFor="srv-loc" className="text-sm font-medium text-[#161616]">
                     Service Location
                   </Label>
                   <Input
@@ -839,12 +839,12 @@ function VendorDashboardContent() {
                     placeholder="e.g. Austin, TX & Hill Country"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    className="mt-1.5 h-11 rounded-xl border-border/70 bg-background/70 text-sm"
+                    className="mt-1.5 h-11 rounded-xl border-[#d9d4ce] bg-background/70 text-sm"
                   />
                 </div>
 
                 <div>
-                  <Label htmlFor="srv-desc" className="text-sm font-medium text-foreground">
+                  <Label htmlFor="srv-desc" className="text-sm font-medium text-[#161616]">
                     Description & Offerings
                   </Label>
                   <Textarea
@@ -854,12 +854,12 @@ function VendorDashboardContent() {
                     placeholder="Detail everything included in this package (hours, staff, equipment, deliverables)..."
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className="mt-1.5 rounded-xl border-border/70 bg-background/70 text-sm"
+                    className="mt-1.5 rounded-xl border-[#d9d4ce] bg-background/70 text-sm"
                   />
                 </div>
 
                 <div>
-                  <Label htmlFor="srv-imgs" className="text-sm font-medium text-foreground">
+                  <Label htmlFor="srv-imgs" className="text-sm font-medium text-[#161616]">
                     Showcase Images (Upload files to ImgBB)
                   </Label>
                   <Input
@@ -868,16 +868,16 @@ function VendorDashboardContent() {
                     multiple
                     accept="image/*"
                     onChange={(e) => setImageFiles(e.target.files)}
-                    className="mt-1.5 h-11 cursor-pointer rounded-xl border-border/70 bg-background/70 text-xs file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-muted file:px-3 file:py-1.5 file:text-xs file:font-medium"
+                    className="mt-1.5 h-11 cursor-pointer rounded-xl border-[#d9d4ce] bg-background/70 text-xs file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-[#f7f5f2] file:px-3 file:py-1.5 file:text-xs file:font-medium"
                   />
-                  <p className="mt-1.5 text-xs text-muted-foreground">Select up to 5 photos showcasing your wedding work.</p>
+                  <p className="mt-1.5 text-xs text-[#6b6b6b]">Select up to 5 photos showcasing your wedding work.</p>
                 </div>
 
-                <div className="flex items-center justify-end gap-3 border-t border-border/60 pt-3">
-                  <Button type="button" variant="outline" onClick={() => setIsAddingService(false)} className="rounded-xl border-border/70">
+                <div className="flex items-center justify-end gap-3 border-t border-[#e8e4df] pt-3">
+                  <Button type="button" variant="outline" onClick={() => setIsAddingService(false)} className="rounded-xl border-[#d9d4ce]">
                     Cancel
                   </Button>
-                  <Button type="submit" disabled={submittingService} className="rounded-xl bg-primary text-primary-foreground hover:bg-primary/90">
+                  <Button type="submit" disabled={submittingService} className="rounded-xl bg-[#161616] text-white hover:bg-[#333]">
                     {submittingService ? (
                       <>
                         <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
@@ -895,12 +895,12 @@ function VendorDashboardContent() {
 
         {editingService && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-            <div className="max-h-[90vh] w-full max-w-lg space-y-5 overflow-y-auto rounded-3xl border border-border/60 bg-card p-6 shadow-2xl sm:p-8">
-              <div className="flex items-center justify-between border-b border-border/60 pb-3">
-                <h3 className="font-serif text-2xl font-semibold text-foreground">Update Service Package</h3>
+            <div className="max-h-[90vh] w-full max-w-lg space-y-5 overflow-y-auto rounded-[10px] border border-[#e8e4df] bg-card p-6 shadow-2xl sm:p-8">
+              <div className="flex items-center justify-between border-b border-[#e8e4df] pb-3">
+                <h3 className="font-serif text-2xl font-semibold text-[#161616]">Update Service Package</h3>
                 <button
                   onClick={() => setEditingService(null)}
-                  className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  className="rounded-lg p-1.5 text-[#6b6b6b] transition-colors hover:bg-[#f7f5f2] hover:text-[#161616]"
                 >
                   ✕
                 </button>
@@ -908,7 +908,7 @@ function VendorDashboardContent() {
 
               <form onSubmit={handleUpdateService} className="space-y-4">
                 <div>
-                  <Label htmlFor="edit-srv-name" className="text-sm font-medium text-foreground">
+                  <Label htmlFor="edit-srv-name" className="text-sm font-medium text-[#161616]">
                     Service Name
                   </Label>
                   <Input
@@ -916,20 +916,20 @@ function VendorDashboardContent() {
                     required
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
-                    className="mt-1.5 h-11 rounded-xl border-border/70 bg-background/70 text-sm"
+                    className="mt-1.5 h-11 rounded-xl border-[#d9d4ce] bg-background/70 text-sm"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
-                    <Label htmlFor="edit-srv-cat" className="text-sm font-medium text-foreground">
+                    <Label htmlFor="edit-srv-cat" className="text-sm font-medium text-[#161616]">
                       Category
                     </Label>
                     <select
                       id="edit-srv-cat"
                       value={editCategory}
                       onChange={(e) => setEditCategory(e.target.value)}
-                      className="mt-1.5 h-11 w-full rounded-xl border border-border/70 bg-background/70 px-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-ring"
+                      className="mt-1.5 h-11 w-full rounded-xl border border-[#d9d4ce] bg-background/70 px-3 text-sm text-[#161616] outline-none focus:ring-2 focus:ring-ring"
                     >
                       {CATEGORIES.map((c) => (
                         <option key={c} value={c}>
@@ -940,7 +940,7 @@ function VendorDashboardContent() {
                   </div>
 
                   <div>
-                    <Label htmlFor="edit-srv-price" className="text-sm font-medium text-foreground">
+                    <Label htmlFor="edit-srv-price" className="text-sm font-medium text-[#161616]">
                       Price ($ USD)
                     </Label>
                     <Input
@@ -950,13 +950,13 @@ function VendorDashboardContent() {
                       min={1}
                       value={editPrice}
                       onChange={(e) => setEditPrice(e.target.value)}
-                      className="mt-1.5 h-11 rounded-xl border-border/70 bg-background/70 text-sm"
+                      className="mt-1.5 h-11 rounded-xl border-[#d9d4ce] bg-background/70 text-sm"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <Label htmlFor="edit-srv-loc" className="text-sm font-medium text-foreground">
+                  <Label htmlFor="edit-srv-loc" className="text-sm font-medium text-[#161616]">
                     Location
                   </Label>
                   <Input
@@ -964,12 +964,12 @@ function VendorDashboardContent() {
                     required
                     value={editLocation}
                     onChange={(e) => setEditLocation(e.target.value)}
-                    className="mt-1.5 h-11 rounded-xl border-border/70 bg-background/70 text-sm"
+                    className="mt-1.5 h-11 rounded-xl border-[#d9d4ce] bg-background/70 text-sm"
                   />
                 </div>
 
                 <div>
-                  <Label htmlFor="edit-srv-desc" className="text-sm font-medium text-foreground">
+                  <Label htmlFor="edit-srv-desc" className="text-sm font-medium text-[#161616]">
                     Description & Offerings
                   </Label>
                   <Textarea
@@ -978,15 +978,15 @@ function VendorDashboardContent() {
                     rows={4}
                     value={editDescription}
                     onChange={(e) => setEditDescription(e.target.value)}
-                    className="mt-1.5 rounded-xl border-border/70 bg-background/70 text-sm"
+                    className="mt-1.5 rounded-xl border-[#d9d4ce] bg-background/70 text-sm"
                   />
                 </div>
 
-                <div className="flex items-center justify-end gap-3 border-t border-border/60 pt-3">
-                  <Button type="button" variant="outline" onClick={() => setEditingService(null)} className="rounded-xl border-border/70">
+                <div className="flex items-center justify-end gap-3 border-t border-[#e8e4df] pt-3">
+                  <Button type="button" variant="outline" onClick={() => setEditingService(null)} className="rounded-xl border-[#d9d4ce]">
                     Cancel
                   </Button>
-                  <Button type="submit" disabled={savingEdit} className="rounded-xl bg-primary text-primary-foreground hover:bg-primary/90">
+                  <Button type="submit" disabled={savingEdit} className="rounded-xl bg-[#161616] text-white hover:bg-[#333]">
                     {savingEdit ? (
                       <>
                         <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
@@ -1012,7 +1012,7 @@ export default function VendorDashboardPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-background text-muted-foreground">
+        <div className="flex min-h-screen items-center justify-center bg-background text-[#6b6b6b]">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
       }

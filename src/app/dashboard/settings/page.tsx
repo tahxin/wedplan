@@ -108,12 +108,12 @@ export default function ProfileSettingsPage() {
   const role = user?.role || "customer";
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground">
+    <div className="min-h-screen flex flex-col bg-white text-[#161616]">
       <Navbar />
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12 sm:px-6 lg:px-8">
-        <div className="space-y-8 rounded-[2rem] border border-border/60 bg-card/60 p-8 shadow-sm backdrop-blur-xl sm:p-10">
-          <div className="flex flex-col justify-between gap-4 border-b border-border/60 pb-6 sm:flex-row sm:items-center">
+        <div className="space-y-8 rounded-[2rem] border border-[#e8e4df] bg-[#fbfaf8] p-8 shadow-sm backdrop-blur-xl sm:p-10">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#e8e4df] pb-6 sm:flex-row sm:items-center">
             <div>
               <div className="mb-2 flex items-center gap-2">
                 <Badge variant="outline" className="capitalize border-primary/20 bg-primary/5 text-primary">
@@ -123,10 +123,10 @@ export default function ProfileSettingsPage() {
                   {role} Account
                 </Badge>
               </div>
-              <h1 className="font-serif text-4xl font-semibold tracking-tight text-foreground">
+              <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#161616]">
                 Profile Settings
               </h1>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="mt-1 text-sm text-[#6b6b6b]">
                 Manage your public personal profile and business identity.
               </p>
             </div>
@@ -134,7 +134,7 @@ export default function ProfileSettingsPage() {
 
           <form onSubmit={handleSave} className="space-y-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
-              <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border/60 bg-muted/40 text-muted-foreground ring-1 ring-primary/10">
+              <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#e8e4df] bg-[#f7f5f2]/40 text-[#6b6b6b] ring-1 ring-primary/10">
                 {imagePreview ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={imagePreview} alt="Profile" className="h-full w-full object-cover" />
@@ -143,7 +143,7 @@ export default function ProfileSettingsPage() {
                 )}
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="avatar-file" className="text-sm font-medium text-foreground">
+                <Label htmlFor="avatar-file" className="text-sm font-medium text-[#161616]">
                   Profile Photo
                 </Label>
                 <Input
@@ -151,59 +151,59 @@ export default function ProfileSettingsPage() {
                   type="file"
                   accept="image/*"
                   onChange={handleImageChange}
-                  className="h-10 cursor-pointer rounded-xl border-border/70 bg-background/70 text-sm file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-muted file:px-3 file:py-1.5 file:text-xs file:font-medium"
+                  className="h-10 cursor-pointer rounded-xl border-[#d9d4ce] bg-background/70 text-sm file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-[#f7f5f2] file:px-3 file:py-1.5 file:text-xs file:font-medium"
                 />
-                <p className="text-xs text-muted-foreground">JPG, PNG or WEBP under 5MB.</p>
+                <p className="text-xs text-[#6b6b6b]">JPG, PNG or WEBP under 5MB.</p>
               </div>
             </div>
 
             <div>
-              <Label className="text-sm font-medium text-foreground">Email Address (Read-only)</Label>
+              <Label className="text-sm font-medium text-[#161616]">Email Address (Read-only)</Label>
               <div className="relative mt-1.5">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b6b6b]" />
                 <Input
                   disabled
                   value={user?.email || ""}
-                  className="h-11 rounded-xl border-border/70 bg-muted/40 pl-10 text-sm text-muted-foreground"
+                  className="h-11 rounded-xl border-[#d9d4ce] bg-[#f7f5f2]/40 pl-10 text-sm text-[#6b6b6b]"
                 />
               </div>
             </div>
 
             <div>
-              <Label htmlFor="prof-name" className="text-sm font-medium text-foreground">
+              <Label htmlFor="prof-name" className="text-sm font-medium text-[#161616]">
                 Full Name
               </Label>
               <div className="relative mt-1.5">
-                <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b6b6b]" />
                 <Input
                   id="prof-name"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="h-11 rounded-xl border-border/70 bg-background/70 pl-10 text-sm"
+                  className="h-11 rounded-xl border-[#d9d4ce] bg-background/70 pl-10 text-sm"
                 />
               </div>
             </div>
 
             {role === "vendor" && (
               <div>
-                <Label htmlFor="prof-biz" className="text-sm font-medium text-foreground">
+                <Label htmlFor="prof-biz" className="text-sm font-medium text-[#161616]">
                   Studio / Business Name
                 </Label>
                 <div className="relative mt-1.5">
-                  <Briefcase className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  <Briefcase className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b6b6b]" />
                   <Input
                     id="prof-biz"
                     value={businessName}
                     onChange={(e) => setBusinessName(e.target.value)}
                     placeholder="e.g. Celestial Bridal Studios"
-                    className="h-11 rounded-xl border-border/70 bg-background/70 pl-10 text-sm"
+                    className="h-11 rounded-xl border-[#d9d4ce] bg-background/70 pl-10 text-sm"
                   />
                 </div>
               </div>
             )}
 
-            <div className="flex items-center justify-end gap-3 border-t border-border/60 pt-4">
+            <div className="flex items-center justify-end gap-3 border-t border-[#e8e4df] pt-4">
               <Button
                 type="submit"
                 disabled={isSaving}

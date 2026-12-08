@@ -60,17 +60,17 @@ export default function DashboardRedirectPage() {
   }, [session, isPending, router]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 text-foreground">
-      <div className="flex w-full max-w-sm flex-col items-center gap-5 rounded-[2rem] border border-border/60 bg-card/70 p-8 text-center shadow-xl shadow-primary/5 backdrop-blur-xl">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 text-[#161616]">
+      <div className="flex w-full max-w-sm flex-col items-center gap-5 rounded-[2rem] border border-[#e8e4df] bg-card/70 p-8 text-center shadow-xl shadow-primary/5 backdrop-blur-xl">
+        <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15">
           <LogoMark className="h-8 w-8" />
         </div>
 
         <div className="space-y-1.5">
-          <h2 className="font-serif text-2xl font-semibold tracking-tight text-foreground">
+          <h2 className="font-serif text-2xl font-semibold tracking-tight text-[#161616]">
             {timedOut ? "Taking a moment..." : "Opening Your Dashboard"}
           </h2>
-          <p className="text-sm leading-relaxed text-muted-foreground">
+          <p className="text-sm leading-relaxed text-[#6b6b6b]">
             {timedOut
               ? "We're having trouble retrieving your active session. You can choose your destination below or sign in again."
               : "Verifying your credentials and directing you to your workspace..."}
@@ -84,19 +84,19 @@ export default function DashboardRedirectPage() {
           </div>
         ) : (
           <div className="mt-1 flex w-full flex-col gap-2">
-            <Button onClick={() => router.replace("/dashboard/admin")} variant="outline" className="w-full justify-between rounded-xl border-border/70 bg-background/60 text-sm">
+            <Button onClick={() => router.replace("/dashboard/admin")} variant="outline" className="w-full justify-between rounded-xl border-[#d9d4ce] bg-background/60 text-sm">
               <span>Admin Dashboard</span>
-              <ArrowRight className="h-4 w-4 text-muted-foreground" />
+              <ArrowRight className="h-4 w-4 text-[#6b6b6b]" />
             </Button>
-            <Button onClick={() => router.replace("/dashboard/vendor")} variant="outline" className="w-full justify-between rounded-xl border-border/70 bg-background/60 text-sm">
+            <Button onClick={() => router.replace("/dashboard/vendor")} variant="outline" className="w-full justify-between rounded-xl border-[#d9d4ce] bg-background/60 text-sm">
               <span>Vendor Dashboard</span>
-              <ArrowRight className="h-4 w-4 text-muted-foreground" />
+              <ArrowRight className="h-4 w-4 text-[#6b6b6b]" />
             </Button>
-            <Button onClick={() => router.replace("/dashboard/customer")} variant="outline" className="w-full justify-between rounded-xl border-border/70 bg-background/60 text-sm">
+            <Button onClick={() => router.replace("/dashboard/customer")} variant="outline" className="w-full justify-between rounded-xl border-[#d9d4ce] bg-background/60 text-sm">
               <span>Customer Dashboard</span>
-              <ArrowRight className="h-4 w-4 text-muted-foreground" />
+              <ArrowRight className="h-4 w-4 text-[#6b6b6b]" />
             </Button>
-            <Button onClick={() => router.replace("/sign-in")} className="mt-1 w-full rounded-xl bg-primary text-primary-foreground hover:bg-primary/90">
+            <Button onClick={() => router.replace("/sign-in")} className="mt-1 w-full rounded-xl bg-[#161616] text-white hover:bg-[#333]">
               Back to Sign In
             </Button>
           </div>

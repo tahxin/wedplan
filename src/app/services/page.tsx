@@ -71,7 +71,8 @@ function BrowseServicesContent() {
     if (searchQuery.trim()) params.append("search", searchQuery.trim());
     if (categoryFilter && categoryFilter !== "All Categories") params.append("category", categoryFilter);
     if (locationFilter.trim()) params.append("location", locationFilter.trim());
-    if (sortOrder) params.append("sort", sortOrder);`n    params.append("limit", "48");
+    if (sortOrder) params.append("sort", sortOrder);
+    params.append("limit", "48");
 
     try {
       const res = await fetch(`${apiUrl}/services?${params.toString()}`, {
@@ -149,7 +150,7 @@ function BrowseServicesContent() {
         <div className="mb-8 space-y-4 rounded-[10px] border border-[#e8e4df] bg-[#fbfaf8] p-4 sm:p-5">
           <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b6b6b]" />
               <Input
                 placeholder="Search services..."
                 value={search}
@@ -159,7 +160,7 @@ function BrowseServicesContent() {
             </div>
 
             <div className="relative">
-              <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b6b6b]" />
               <Input
                 placeholder="City, State, or Region..."
                 value={location}
@@ -169,7 +170,7 @@ function BrowseServicesContent() {
             </div>
 
             <div className="relative">
-              <ArrowUpDown className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <ArrowUpDown className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b6b6b]" />
               <select
                 id="sort-select"
                 name="sort"
@@ -203,7 +204,7 @@ function BrowseServicesContent() {
           </form>
 
           <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 text-xs">
-            <span className="mr-1 flex shrink-0 items-center gap-1 font-medium text-muted-foreground">
+            <span className="mr-1 flex shrink-0 items-center gap-1 font-medium text-[#6b6b6b]">
               <Filter className="h-3.5 w-3.5" /> Category:
             </span>
             {CATEGORIES.map((cat) => (
@@ -223,10 +224,10 @@ function BrowseServicesContent() {
           </div>
         </div>
 
-        <div className="mb-6 flex flex-col gap-2 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-6 flex flex-col gap-2 text-xs text-[#6b6b6b] sm:flex-row sm:items-center sm:justify-between">
           <span>
-            Showing <strong className="text-foreground">{services.length}</strong> of{" "}
-            <strong className="text-foreground">{totalCount}</strong> services
+            Showing <strong className="text-[#161616]">{services.length}</strong> of{" "}
+            <strong className="text-[#161616]">{totalCount}</strong> services
           </span>
           {category !== "All Categories" && (
             <span className="font-medium text-primary">Filtered by {category}</span>
@@ -234,17 +235,17 @@ function BrowseServicesContent() {
         </div>
 
         {loading ? (
-          <div className="flex flex-col items-center justify-center gap-3 py-24 text-muted-foreground">
+          <div className="flex flex-col items-center justify-center gap-3 py-24 text-[#6b6b6b]">
             <Loader2 className="h-8 w-8 animate-spin text-primary" />
             <p className="text-sm font-medium">Loading wedding services...</p>
           </div>
         ) : services.length === 0 ? (
           <div className="mx-auto max-w-md space-y-4 rounded-[10px] border border-dashed border-[#d9d4ce] bg-[#fbfaf8] p-10 text-center sm:p-12">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15">
               <LogoMark className="h-7 w-7" />
             </div>
-            <h3 className="text-lg font-semibold text-foreground">No services found</h3>
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <h3 className="text-lg font-semibold text-[#161616]">No services found</h3>
+            <p className="text-sm leading-relaxed text-[#6b6b6b]">
               We couldn&apos;t find any approved services matching your search or filters. Try adjusting your criteria.
             </p>
             <Button variant="outline" onClick={clearFilters} className="rounded-full">
@@ -263,7 +264,7 @@ function BrowseServicesContent() {
                   key={service._id}
                   className="group flex h-full flex-col overflow-hidden rounded-[10px] border border-[#e8e4df] bg-white transition-shadow duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)]"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#f7f5f2]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={
@@ -290,10 +291,10 @@ function BrowseServicesContent() {
                           <span className="text-[#6b6b6b]">({service.reviewCount || 18})</span>
                         </div>
                       </div>
-                      <h3 className="line-clamp-1 text-lg font-semibold text-foreground transition-colors group-hover:text-primary">
+                      <h3 className="line-clamp-1 text-lg font-semibold text-[#161616] transition-colors group-hover:text-primary">
                         {service.serviceName}
                       </h3>
-                      <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                      <p className="line-clamp-2 text-sm leading-relaxed text-[#6b6b6b]">
                         {service.description}
                       </p>
 
@@ -308,9 +309,9 @@ function BrowseServicesContent() {
                       )}
                     </div>
 
-                    <div className="mt-5 flex items-end justify-between border-t border-border/60 pt-4">
+                    <div className="mt-5 flex items-end justify-between border-t border-[#e8e4df] pt-4">
                       <div>
-                        <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">Starting at</span>
+                        <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-[#6b6b6b]">Starting at</span>
                         <span className="text-xl font-semibold text-[#161616]">
                           ${service.price.toLocaleString()}
                         </span>
@@ -349,6 +350,7 @@ export default function BrowseServicesPage() {
     </Suspense>
   );
 }
+
 
 
 

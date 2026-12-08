@@ -93,26 +93,26 @@ function SignInContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground">
+    <div className="min-h-screen flex flex-col bg-white text-[#161616]">
       <Navbar />
 
       <main className="relative flex flex-1 items-center justify-center px-4 py-14 sm:px-6 lg:px-8">
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_20%,rgba(225,29,72,0.1),transparent_30%),radial-gradient(circle_at_80%_30%,rgba(251,191,36,0.12),transparent_28%)]" />
-        <div className="w-full max-w-md rounded-[2rem] border border-border/60 bg-card/70 p-8 shadow-xl shadow-primary/5 backdrop-blur-xl sm:p-10">
+        <div className="w-full max-w-md rounded-[2rem] border border-[#e8e4df] bg-card/70 p-8 shadow-xl shadow-primary/5 backdrop-blur-xl sm:p-10">
           <div className="mb-8 space-y-3 text-center">
-            <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15">
+            <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15">
               <LogoMark className="h-7 w-7" />
             </div>
-            <h1 className="font-serif text-4xl font-semibold tracking-tight text-foreground">
+            <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#161616]">
               Welcome Back
             </h1>
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <p className="text-sm leading-relaxed text-[#6b6b6b]">
               Sign in to manage your bookings, services, and wedding plans.
             </p>
           </div>
 
           {isBlocked && (
-            <div className="mb-6 rounded-2xl border border-rose-200/70 bg-rose-50/80 p-4 text-center text-sm font-medium text-rose-800">
+            <div className="mb-6 rounded-xl border border-rose-200/70 bg-rose-50/80 p-4 text-center text-sm font-medium text-rose-800">
               Your account is blocked. Please contact support.
             </div>
           )}
@@ -123,7 +123,7 @@ function SignInContent() {
               variant="outline"
               disabled={isGoogleLoading || isLoading}
               onClick={handleGoogleSignIn}
-              className="flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border-border/70 bg-background/70 font-medium text-foreground hover:bg-background"
+              className="flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border-[#d9d4ce] bg-background/70 font-medium text-[#161616] hover:bg-background"
             >
               {isGoogleLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -140,21 +140,21 @@ function SignInContent() {
 
             <div className="relative my-6">
               <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-border/60" />
+                <span className="w-full border-t border-[#e8e4df]" />
               </div>
               <div className="relative flex justify-center text-xs uppercase tracking-[0.14em]">
-                <span className="bg-card/70 px-3 text-muted-foreground">or sign in with email</span>
+                <span className="bg-card/70 px-3 text-[#6b6b6b]">or sign in with email</span>
               </div>
             </div>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <Label htmlFor="email" className="text-sm font-medium text-foreground">
+              <Label htmlFor="email" className="text-sm font-medium text-[#161616]">
                 Email Address
               </Label>
               <div className="relative mt-1.5">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b6b6b]" />
                 <Input
                   id="email"
                   type="email"
@@ -162,17 +162,17 @@ function SignInContent() {
                   placeholder="name@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="h-11 rounded-xl border-border/70 bg-background/70 pl-10"
+                  className="h-11 rounded-xl border-[#d9d4ce] bg-background/70 pl-10"
                 />
               </div>
             </div>
 
             <div>
-              <Label htmlFor="password" className="text-sm font-medium text-foreground">
+              <Label htmlFor="password" className="text-sm font-medium text-[#161616]">
                 Password
               </Label>
               <div className="relative mt-1.5">
-                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b6b6b]" />
                 <Input
                   id="password"
                   type="password"
@@ -180,7 +180,7 @@ function SignInContent() {
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="h-11 rounded-xl border-border/70 bg-background/70 pl-10"
+                  className="h-11 rounded-xl border-[#d9d4ce] bg-background/70 pl-10"
                 />
               </div>
             </div>
@@ -201,7 +201,7 @@ function SignInContent() {
             </Button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-muted-foreground">
+          <p className="mt-6 text-center text-sm text-[#6b6b6b]">
             Don&apos;t have an account?{" "}
             <Link
               href={callbackUrl ? `/sign-up?callbackUrl=${encodeURIComponent(callbackUrl)}` : "/sign-up"}
